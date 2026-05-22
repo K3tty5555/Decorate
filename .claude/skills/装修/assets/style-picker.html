@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风格选择 · 立项</title>
+<style>
+/* ============================================================
+   风格选择 · MUJI v3
+   极致克制 / 单色 / 大留白 / 严格网格 / 去装饰
+   ============================================================ */
+:root{
+  --paper:#f7f5ef;--paper-edge:#efece1;--paper-soft:#f3f0e6;
+  --ink:#2a2a2a;--ink-muted:#767676;--ink-faint:#a8a39a;
+  --rule:#d8d2c4;--rule-soft:#e6e0cf;
+  --accent:#2a2a2a;
+  --love:#2a2a2a;--hate:#a8a39a;
+  --font-body:"Hiragino Kaku Gothic ProN","Hiragino Sans GB","PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","SF Mono","Berkeley Mono",Menlo,monospace;
+  --font-figure:"Hiragino Kaku Gothic ProN","PingFang SC","JetBrains Mono",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+*::selection{background:var(--ink);color:var(--paper)}
+html{font-size:16px}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.8;letter-spacing:0.01em;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"kern","liga"}
+.container{max-width:1280px;padding:clamp(40px,6vw,96px) clamp(24px,6vw,80px);margin:0 auto}
+
+/* Header */
+.hero{padding-bottom:clamp(48px,6vw,80px);margin-bottom:clamp(48px,6vw,72px);border-bottom:1px solid var(--rule)}
+.hero-issue{font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-muted);display:flex;gap:32px;flex-wrap:wrap;border-bottom:1px solid var(--rule-soft);padding-bottom:24px;margin-bottom:clamp(24px,3vw,36px);font-weight:400}
+.hero-issue strong{color:var(--ink);font-weight:500}
+.hero-eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:0.32em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:16px;font-weight:400}
+.hero-title{font-family:var(--font-body);font-size:clamp(34px,4.5vw,52px);font-weight:500;line-height:1.2;letter-spacing:0.005em;color:var(--ink)}
+.hero-title em{font-style:normal;font-weight:500;color:var(--ink)}
+.hero-deck{font-family:var(--font-body);font-style:normal;font-size:clamp(14px,1.5vw,16px);font-weight:400;line-height:1.85;color:var(--ink-muted);max-width:62ch;margin-top:20px}
+
+/* Instructions */
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:clamp(28px,4vw,48px) 0}
+.howto-step{padding:28px clamp(20px,2vw,28px);border-right:1px solid var(--rule-soft);position:relative}
+.howto-step:last-child{border-right:none}
+.howto-num{font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--ink-muted);line-height:1;letter-spacing:0.24em;text-transform:uppercase}
+.howto-num::after{content:""}
+.howto-text{font-size:14px;line-height:1.8;color:var(--ink-muted);margin-top:14px;font-weight:400}
+.howto-text strong{color:var(--ink);font-weight:500}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:clamp(20px,2.5vw,32px);margin:clamp(24px,3vw,40px) 0;counter-reset:card-counter}
+
+/* Card */
+.card{position:relative;border:1px solid var(--rule);background:var(--paper);transition:border-color 0.18s ease;display:flex;flex-direction:column}
+.card::before{counter-increment:card-counter;content:counter(card-counter,decimal-leading-zero);position:absolute;top:14px;left:16px;z-index:2;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.2em;color:var(--ink-muted);background:var(--paper);padding:4px 8px;font-weight:400}
+.card:hover{border-color:var(--ink)}
+
+.card-img{aspect-ratio:16/10;width:100%;overflow:hidden;background:var(--paper-edge);position:relative;border-bottom:1px solid var(--rule)}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.3s ease}
+.card:hover .card-img img{opacity:0.92}
+
+.card-body{padding:24px clamp(20px,2vw,26px) 24px;display:flex;flex-direction:column;flex:1}
+.card-name{font-family:var(--font-body);font-size:19px;font-weight:500;line-height:1.35;letter-spacing:0.005em;color:var(--ink);margin-bottom:4px}
+.card-name em{font-style:normal;font-weight:500;color:var(--ink)}
+.card-name-en{font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px;font-weight:400}
+
+.card-keywords{font-size:13.5px;color:var(--ink-muted);line-height:1.75;margin-bottom:16px;font-style:normal;font-family:var(--font-body)}
+
+/* Color palette */
+.palette{display:flex;height:14px;border:1px solid var(--rule);margin-bottom:18px}
+.palette span{flex:1;border-right:1px solid var(--rule-soft)}
+.palette span:last-child{border-right:none}
+
+/* Fit / Avoid */
+.fitme{font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:18px;padding-top:16px;border-top:1px solid var(--rule-soft)}
+.fitme-row{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:baseline;margin:6px 0}
+.fitme-row strong{font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;color:var(--ink-muted);text-transform:uppercase;font-weight:400}
+.fitme-fit strong{color:var(--ink)}
+.fitme-avoid strong{color:var(--ink-faint)}
+.fitme-row span{color:var(--ink-muted)}
+
+/* Buttons */
+.actions{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule-soft);display:flex;gap:8px}
+.btn{flex:1;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;padding:11px 8px;text-align:center;text-decoration:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink-muted);cursor:pointer;transition:all 0.15s ease;font-weight:400}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
+.btn-primary{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.btn-primary:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Selection state — 单色,不彩色 */
+.card.loved{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card.loved::after{content:"喜欢 ●";position:absolute;top:14px;right:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.2em;background:var(--ink);color:var(--paper);padding:4px 10px;z-index:2;font-weight:400}
+.card.hated{border-color:var(--rule);opacity:0.4}
+.card.hated::after{content:"略过 ○";position:absolute;top:14px;right:16px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.2em;background:var(--paper);color:var(--ink-muted);border:1px solid var(--ink-faint);padding:3px 10px;z-index:2;font-weight:400}
+
+/* Summary section */
+.summary{margin-top:clamp(56px,7vw,96px);padding:clamp(32px,4vw,56px);border:1px solid var(--rule);background:var(--paper-soft)}
+.summary h2{font-family:var(--font-body);font-size:clamp(22px,2.5vw,28px);font-weight:500;letter-spacing:0.005em;color:var(--ink);margin-bottom:16px;line-height:1.35}
+.summary p{font-size:14px;color:var(--ink-muted);line-height:1.85;max-width:60ch;margin-bottom:18px;font-weight:400}
+.summary-result{margin-top:24px;padding:28px;background:var(--paper);border:1px solid var(--rule);font-family:var(--font-mono);font-size:13.5px;line-height:1.9;min-height:96px;white-space:pre-wrap;color:var(--ink);font-weight:400}
+.summary-result.empty{color:var(--ink-faint);font-style:normal}
+.summary-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.summary-actions .btn{flex:0 0 auto;padding:12px 28px}
+
+/* Footer */
+.footer{margin-top:clamp(64px,8vw,112px);padding-top:28px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-weight:400}
+.footer strong{color:var(--ink-muted);font-weight:500}
+
+/* Responsive */
+@media(max-width:720px){
+  html{font-size:14px}
+  .grid{grid-template-columns:1fr}
+  .howto{grid-template-columns:1fr 1fr}
+  .howto-step{border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+  .howto-step:nth-child(2n){border-right:none}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <div class="hero-issue">
+    <span><strong>VOL. 01</strong></span>
+    <span><strong>风格选择</strong></span>
+    <span><strong>立项 · 第 4 组</strong></span>
+    <span style="margin-left:auto"><strong>装修 · 赛博装修搭子</strong></span>
+  </div>
+  <div class="hero-eyebrow">A Style Picker · 风格不是描述出来的</div>
+  <h1 class="hero-title">看图选风格</h1>
+  <p class="hero-deck">第一次装修不知道"什么风格"是什么意思 —— 很正常。<br>下面是 19 个主流装修风格的代表图。别想"我喜欢什么"，直接看：哪几张让你心动？哪几张让你皱眉？</p>
+</header>
+
+<div class="howto">
+  <div class="howto-step"><div class="howto-num">Step 01</div><div class="howto-text"><strong>看图，不看字。</strong>先快速扫一遍 19 张，凭第一直觉。</div></div>
+  <div class="howto-step"><div class="howto-num">Step 02</div><div class="howto-text"><strong>挑 ❤ 喜欢 / ✕ 不要。</strong>选 1–3 个心动的，1–2 个皱眉的，其他不必答。</div></div>
+  <div class="howto-step"><div class="howto-num">Step 03</div><div class="howto-text"><strong>看更多。</strong>点"看更多 →"跳转小红书同风格案例，再回来。</div></div>
+  <div class="howto-step"><div class="howto-num">Step 04</div><div class="howto-text"><strong>复制结果。</strong>页面底部点"复制结果"，回 Claude 粘贴给我。</div></div>
+</div>
+
+<!-- ============= 10 styles ============= -->
+<div class="grid">
+
+  <!-- 1. Modern Minimalist -->
+  <div class="card" data-style="现代简约" data-name="Modern Minimalist">
+    <div class="card-img"><img src="./style-images/01-modern-minimal.jpg" alt="Modern Minimalist living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">现代<em>简约</em></div>
+      <div class="card-name-en">Modern Minimalist</div>
+      <div class="card-keywords">白墙 · 浅木 · 黑灰金属点缀 · 干净线条</div>
+      <div class="palette"><span style="background:#fdfcf9"></span><span style="background:#d8cfb8"></span><span style="background:#9a9a9a"></span><span style="background:#3a3a3a"></span><span style="background:#1a1a1a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>百搭不出错 · 第一次装修不踩雷</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>想要"有特色"的人</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=现代简约装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modern Japanese / Japandi -->
+  <div class="card" data-style="现代日式 / Japandi" data-name="Modern Japanese / Japandi">
+    <div class="card-img"><img src="./style-images/02-japandi.jpg" alt="Japandi living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">现代<em>日式</em> / Japandi</div>
+      <div class="card-name-en">Japanese × Scandinavian</div>
+      <div class="card-keywords">米白 · 原木 · 麻布 · 留白 · 侘寂感</div>
+      <div class="palette"><span style="background:#f5f1e8"></span><span style="background:#e8dec5"></span><span style="background:#c4a777"></span><span style="background:#8a7860"></span><span style="background:#3a3a3a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>"少而精" · 单身或两人 · 喜欢留白</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>大家庭 · 收纳需求多</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=日式装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Scandinavian / Nordic -->
+  <div class="card" data-style="北欧" data-name="Scandinavian / Nordic">
+    <div class="card-img"><img src="./style-images/03-nordic.jpg" alt="Nordic living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">北<em>欧</em></div>
+      <div class="card-name-en">Scandinavian / Nordic</div>
+      <div class="card-keywords">白墙 · 浅木 · 织物 · 绿植 · 明亮温暖</div>
+      <div class="palette"><span style="background:#fdfcf9"></span><span style="background:#e8d8b8"></span><span style="background:#a8b89a"></span><span style="background:#5a6a5a"></span><span style="background:#2a2a2a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>年轻夫妻 · 喜欢明亮温暖</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>想要稳重感的人</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=北欧装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Cream French / 法奶风 -->
+  <div class="card" data-style="奶油风 / 法奶" data-name="Cream French">
+    <div class="card-img"><img src="./style-images/04-cream.jpg" alt="Cream French living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">奶<em>油</em>风 / 法奶</div>
+      <div class="card-name-en">Cream French Style</div>
+      <div class="card-keywords">奶白 · 米色 · 弧形 · 暖色木 · 温柔感</div>
+      <div class="palette"><span style="background:#faf3e6"></span><span style="background:#f0dfc6"></span><span style="background:#d9b894"></span><span style="background:#a88665"></span><span style="background:#6b513a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>当下流行 · 喜欢温柔感 · 浪漫</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>觉得"太甜"的人</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=法奶风装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Modern French -->
+  <div class="card" data-style="现代法式" data-name="Modern French">
+    <div class="card-img"><img src="./style-images/05-french.jpg" alt="Modern French living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">现代<em>法式</em></div>
+      <div class="card-name-en">Modern Parisian</div>
+      <div class="card-keywords">米色 · 复古金 · 石膏线 · 拱形 · 仪式感</div>
+      <div class="palette"><span style="background:#f0e8d8"></span><span style="background:#d8c4a8"></span><span style="background:#b89878"></span><span style="background:#8a7050"></span><span style="background:#2a2a2a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>喜欢仪式感 · 浪漫主义 · 老房改造</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>不爱繁复装饰的人</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=现代法式装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Mid-Century / 中古 -->
+  <div class="card" data-style="中古 / 复古" data-name="Mid-Century Modern">
+    <div class="card-img"><img src="./style-images/06-mid-century.jpg" alt="Mid-century modern living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">中<em>古</em> / 复古</div>
+      <div class="card-name-en">Mid-Century Modern</div>
+      <div class="card-keywords">深木 · 黄铜 · 绿丝绒 · 几何 · 60s 复古</div>
+      <div class="palette"><span style="background:#3a4f38"></span><span style="background:#b8915a"></span><span style="background:#d8c4a8"></span><span style="background:#5a4030"></span><span style="background:#1a1a1a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>个性鲜明 · 不怕暗色 · 收藏控</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>想要明亮简洁的人</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=中古风装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Industrial / LOFT -->
+  <div class="card" data-style="工业 / LOFT" data-name="Industrial Loft">
+    <div class="card-img"><img src="./style-images/07-industrial.jpg" alt="Industrial loft living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">工<em>业</em> / LOFT</div>
+      <div class="card-name-en">Industrial · Urban Loft</div>
+      <div class="card-keywords">水泥灰 · 黑铁 · 红砖 · 皮革 · 男性化</div>
+      <div class="palette"><span style="background:#a89888"></span><span style="background:#7a5a48"></span><span style="background:#5a5a5a"></span><span style="background:#3a3a3a"></span><span style="background:#1a1a1a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>男士偏好 · LOFT 户型 · 极客感</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>普通住宅 · 想要温馨感</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=工业风装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Monochrome Minimal -->
+  <div class="card" data-style="极简 / 黑白灰" data-name="Monochrome Minimal">
+    <div class="card-img"><img src="./style-images/08-monochrome.jpg" alt="Monochrome minimalist living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">极<em>简</em> / 黑白灰</div>
+      <div class="card-name-en">Monochrome Minimal</div>
+      <div class="card-keywords">白 · 黑 · 灰 · 极少装饰 · 强迫症友好</div>
+      <div class="palette"><span style="background:#fdfcf9"></span><span style="background:#d8d8d8"></span><span style="background:#8a8a8a"></span><span style="background:#3a3a3a"></span><span style="background:#0a0a0a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>强迫症 · 极简党 · 爱整洁的人</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>觉得"太冷"的人</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=极简风装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Japandi 二次元 / 和风宅 -->
+  <div class="card" data-style="Japandi 二次元 / 和风宅" data-name="Anime Japandi / Otaku Home">
+    <div class="card-img"><img src="./style-images/09-anime-japandi.jpg" alt="Japandi anime style living room with figure display" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">Japandi <em>二次元</em></div>
+      <div class="card-name-en">Anime Japandi · 和风宅</div>
+      <div class="card-keywords">日式留白 + 玻璃手办柜 + LED 灯带 + 收藏展示墙</div>
+      <div class="palette"><span style="background:#f5f1e8"></span><span style="background:#d8c4a8"></span><span style="background:#8a7860"></span><span style="background:#3a3a3a"></span><span style="background:#8b1a1a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>二次元 · 手办 / 模型收藏控 · 想要"日式 + 收藏展示"</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>怕"太宅"的</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=日式宅家装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Healing Cozy -->
+  <div class="card" data-style="治愈系 / 软装重" data-name="Healing Cozy">
+    <div class="card-img"><img src="./style-images/10-healing.jpg" alt="Healing cozy living room with plants and cat" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">治<em>愈系</em> / 软装重</div>
+      <div class="card-name-en">Healing Cozy</div>
+      <div class="card-keywords">木 · 绿植 · 灯光 · 布艺 · 温暖氛围</div>
+      <div class="palette"><span style="background:#f0e8d4"></span><span style="background:#d8c8a8"></span><span style="background:#a8a878"></span><span style="background:#5a6a4a"></span><span style="background:#3a4030"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>有宠物 · 重氛围 · 喜欢慵懒感</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>极简党 · 觉得"杂乱"的人</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=治愈系装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. American Traditional -->
+  <div class="card" data-style="美式 / 美式传统" data-name="American Traditional">
+    <div class="card-img"><img src="./style-images/11-american.jpg" alt="American traditional living room with fireplace" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">美<em>式</em> / 美式传统</div>
+      <div class="card-name-en">American Traditional</div>
+      <div class="card-keywords">真皮 · 暖木 · 壁炉 · 大尺寸沙发 · 厚地毯</div>
+      <div class="palette"><span style="background:#e8d8b8"></span><span style="background:#b89878"></span><span style="background:#8a5a3a"></span><span style="background:#5a3020"></span><span style="background:#1a1a1a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>大户型 · 喜欢温馨复古 · 重氛围 / 厚重感</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>小户型 · 极简党 · 北方暖气房</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=美式装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. Dark Moody -->
+  <div class="card" data-style="暗黑系 / 摩登暗调" data-name="Dark Moody">
+    <div class="card-img"><img src="./style-images/12-dark-moody.jpg" alt="Dark moody living room with dramatic lighting" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">暗<em>黑</em>系 / 摩登暗调</div>
+      <div class="card-name-en">Dark Moody / Modern Dark</div>
+      <div class="card-keywords">深色墙 · 深木 · 戏剧灯光 · 视觉冲击 · 摩登</div>
+      <div class="palette"><span style="background:#2a3540"></span><span style="background:#3a4a3a"></span><span style="background:#5a4030"></span><span style="background:#0a0a0a"></span><span style="background:#a89060"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>"不老土" · 摄影 / 创意从业 · 单身或两人</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>有小孩 · 怕"压抑" · 朝向偏暗的房</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=暗色调装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. Modern Chinese Zen -->
+  <div class="card" data-style="新中式 / 东方禅意" data-name="Modern Chinese Zen">
+    <div class="card-img"><img src="./style-images/13-chinese-zen.jpg" alt="Modern Chinese zen living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">新<em>中式</em> / 东方禅意</div>
+      <div class="card-name-en">Modern Chinese Zen</div>
+      <div class="card-keywords">深木 · 留白 · 茶具 · 山水 · 禅意 · 屏风</div>
+      <div class="palette"><span style="background:#f0e8d4"></span><span style="background:#a89060"></span><span style="background:#5a4030"></span><span style="background:#3a5a3a"></span><span style="background:#1a1a1a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>30+ 成熟 · 喜欢东方文化 · 茶友 · 有书房需求</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>年轻活泼 · 不爱传统的</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=新中式装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14. Light Luxury -->
+  <div class="card" data-style="轻奢风" data-name="Light Luxury">
+    <div class="card-img"><img src="./style-images/14-luxury.jpg" alt="Light luxury living room with curved sofa marble" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">轻<em>奢</em>风</div>
+      <div class="card-name-en">Light Luxury</div>
+      <div class="card-keywords">大理石 · 黄铜 · 弧形沙发 · 高级灰 · 精致质感</div>
+      <div class="palette"><span style="background:#e8dfd2"></span><span style="background:#c8a878"></span><span style="background:#a89888"></span><span style="background:#5a4838"></span><span style="background:#1a1a1a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>追求"看起来贵" · 当下国内最火 · 中高预算</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>30 万以下小预算 · 怕"显摆"</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=轻奢风装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15. Magazine Cozy / 山系日杂 -->
+  <div class="card" data-style="山系日杂 / 自然温暖" data-name="Magazine Cozy">
+    <div class="card-img"><img src="./style-images/15-magazine-cozy.jpg" alt="Mountain outdoor magazine cozy living room" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">山系<em>日杂</em> / 自然温暖</div>
+      <div class="card-name-en">Magazine Cozy / 户外感家</div>
+      <div class="card-keywords">原木 · 露台感 · 户外色 · 帐篷 · 露营元素</div>
+      <div class="palette"><span style="background:#e8d8b8"></span><span style="background:#c4a777"></span><span style="background:#8a8060"></span><span style="background:#5a6a4a"></span><span style="background:#3a3a30"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>户外爱好者 · 露营党 · 喜欢"杂志感"</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>极简党 · 觉得"太杂"</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=山系装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16. Maximalist -->
+  <div class="card" data-style="极繁主义 / 多色彩" data-name="Maximalist">
+    <div class="card-img"><img src="./style-images/16-maximalist.jpg" alt="Maximalist colorful eclectic living room with gallery wall" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">极<em>繁</em>主义 / 多色彩</div>
+      <div class="card-name-en">Maximalist · Eclectic</div>
+      <div class="card-keywords">满墙画 · 蓝丝绒 · 多色 · 多图案 · 个性表达</div>
+      <div class="palette"><span style="background:#3a4a8a"></span><span style="background:#a85a3a"></span><span style="background:#c8a83a"></span><span style="background:#8a4a8a"></span><span style="background:#5a8a4a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>个性派 · 收藏控 · 不怕"乱中有序"</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>极简党 · 强迫症 · 怕看着累</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=极繁主义装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17. Coastal / 海洋度假 -->
+  <div class="card" data-style="海洋度假 / Coastal" data-name="Coastal">
+    <div class="card-img"><img src="./style-images/17-coastal.jpg" alt="Coastal blue living room with ocean view" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">海洋<em>度假</em></div>
+      <div class="card-name-en">Coastal / Hampton</div>
+      <div class="card-keywords">蓝白 · 麻线 · 漂流木 · 海风感 · 通透</div>
+      <div class="palette"><span style="background:#fdfcf9"></span><span style="background:#c8d8d8"></span><span style="background:#6a8a9a"></span><span style="background:#3a5a7a"></span><span style="background:#a89060"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>海边度假房 · 南方城市 · 喜欢清新通透</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>北方常年居住 · 喜欢温暖感</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=海洋风装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18. Rustic / 乡村田园 -->
+  <div class="card" data-style="乡村 / 田园 / Rustic" data-name="Rustic Farmhouse">
+    <div class="card-img"><img src="./style-images/18-rustic.jpg" alt="Rustic farmhouse with stone fireplace" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">乡<em>村</em> / 田园 / Rustic</div>
+      <div class="card-name-en">Rustic Farmhouse</div>
+      <div class="card-keywords">露梁 · 旧木 · 石墙 · 复古手工 · 暖光</div>
+      <div class="palette"><span style="background:#e8d8b8"></span><span style="background:#c89878"></span><span style="background:#8a6048"></span><span style="background:#5a3818"></span><span style="background:#3a3a3a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>独栋别墅 · 乡村住宅 · 喜欢手作复古感</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>城市公寓 · 极简党 · 年轻夫妻</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=乡村风装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19. Bohemian / Boho -->
+  <div class="card" data-style="波西米亚 / Boho" data-name="Bohemian">
+    <div class="card-img"><img src="./style-images/19-bohemian.jpg" alt="Bohemian living room with macrame and plants" loading="lazy"></div>
+    <div class="card-body">
+      <div class="card-name">波<em>西米亚</em> / Boho</div>
+      <div class="card-name-en">Bohemian / Boho Chic</div>
+      <div class="card-keywords">藤编 · 编织 · 流苏 · 各国织物 · 多绿植 · 自由</div>
+      <div class="palette"><span style="background:#e8d8b8"></span><span style="background:#a87858"></span><span style="background:#8a6a4a"></span><span style="background:#5a8a5a"></span><span style="background:#a85a3a"></span></div>
+      <div class="fitme">
+        <div class="fitme-row fitme-fit"><strong>适合</strong><span>旅行爱好者 · 多元文化 · 自由派 · 多绿植</span></div>
+        <div class="fitme-row fitme-avoid"><strong>不适合</strong><span>极简党 · 怕"乱"的 · 严肃成熟感</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="setState(this,'love')">❤ 喜欢</button>
+        <button class="btn" onclick="setState(this,'hate')">✕ 不要</button>
+        <a class="btn btn-primary" href="https://www.xiaohongshu.com/search_result?keyword=波西米亚装修" target="_blank" rel="noopener">看更多 →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============= Summary ============= -->
+<section class="summary">
+  <h2>把你的选择告诉 Claude</h2>
+  <p>选完后点击"复制结果"按钮，把下面的文字复制下来，回到 Claude 对话粘贴。我会帮你定主风格 + 软偏好 + 否决项，然后写入项目档案。</p>
+  <div class="summary-result empty" id="result">还没选 · 点击上面卡片的「❤ 喜欢」或「✕ 不要」按钮 · 不必每张都选 · 凭直觉</div>
+  <div class="summary-actions">
+    <button class="btn btn-primary" onclick="copyResult()">复制结果到剪贴板</button>
+    <button class="btn" onclick="resetAll()">全部重置</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <span><strong>装修</strong> · 赛博装修搭子 · 风格选择卡片</span>
+  <span>图片：AI 生成（豆包 Seedream 5.0）</span>
+  <span>2026 · 05 · 07</span>
+</footer>
+
+</div>
+
+<script>
+function setState(btn,state){
+  const card=btn.closest('.card');
+  const current=card.classList.contains('loved')?'love':card.classList.contains('hated')?'hate':'';
+  card.classList.remove('loved','hated');
+  if(current!==state){
+    card.classList.add(state==='love'?'loved':'hated');
+  }
+  updateResult();
+}
+function updateResult(){
+  const loved=[...document.querySelectorAll('.card.loved')].map(c=>c.dataset.style);
+  const hated=[...document.querySelectorAll('.card.hated')].map(c=>c.dataset.style);
+  const r=document.getElementById('result');
+  if(loved.length===0 && hated.length===0){
+    r.classList.add('empty');
+    r.textContent='还没选 · 点击上面卡片的「❤ 喜欢」或「✕ 不要」按钮 · 不必每张都选 · 凭直觉';
+    return;
+  }
+  r.classList.remove('empty');
+  let txt='【风格选择结果】\n\n';
+  if(loved.length){txt+='✓ 喜欢:\n'+loved.map(s=>'  · '+s).join('\n')+'\n\n';}
+  if(hated.length){txt+='✕ 不要:\n'+hated.map(s=>'  · '+s).join('\n')+'\n\n';}
+  txt+='请帮我推断主风格 + 软偏好,写入项目档案。';
+  r.textContent=txt;
+}
+function copyResult(){
+  const txt=document.getElementById('result').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=event.target;
+    const o=btn.textContent;btn.textContent='已复制 ✓';
+    setTimeout(()=>btn.textContent=o,1500);
+  });
+}
+function resetAll(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('loved','hated'));
+  updateResult();
+}
+</script>
+</body>
+</html>

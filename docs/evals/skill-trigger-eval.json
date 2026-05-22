@@ -1,0 +1,22 @@
+[
+  {"query": "刚拿到钥匙在武汉,准备开始把这套二手房翻一下,70平左右,30万预算够吗", "should_trigger": true},
+  {"query": "签合同前帮我看下这份半包报价单合不合理,这是装修公司给的,水电3万、瓦工2.8万", "should_trigger": true},
+  {"query": "水电改造做完了,师傅说让我去验收,我啥都不懂,封墙前该重点查啥", "should_trigger": true},
+  {"query": "防水闭水试验明天做,我需要做什么准备?要在场盯着吗", "should_trigger": true},
+  {"query": "我有个DWG复尺图在/Users/xx/Downloads/复尺.dwg,你能解析下我家客厅多大吗", "should_trigger": true},
+  {"query": "苹果装饰最近怎么样?表姐推荐说他们装的房子还行,我准备签他们家了", "should_trigger": true},
+  {"query": "瓦工说有3处瓷砖空鼓不影响使用,但我看小红书都说要全砸重铺,听谁的", "should_trigger": true},
+  {"query": "拆除阶段发现卫生间下水管是90年代的老铸铁管,要不要换?装修公司说不用", "should_trigger": true},
+  {"query": "想问下做开放式厨房会不会满屋油烟味,我跟老婆为这个吵了两天", "should_trigger": true},
+  {"query": "毛坯房怎么开始啊,啥都不懂,我现在就拿到了钥匙,首先该找谁", "should_trigger": true},
+  {"query": "帮我装修一下这段Python代码,让它更优雅一点,主要是函数命名和缩进有点乱", "should_trigger": false},
+  {"query": "推荐几家小红书上有名的装饰风格咖啡馆,我想周末去打卡拍照", "should_trigger": false},
+  {"query": "想入门AutoCAD,主要用来画机械零件的二维图,有什么便宜的网课推荐吗", "should_trigger": false},
+  {"query": "刚租的房子想买点东西稍微布置下,纯简约风,500-1000预算,有啥推荐", "should_trigger": false},
+  {"query": "我家路由器信号在主卧很差,90平的两房,该怎么搭mesh组网", "should_trigger": false},
+  {"query": "想给爸妈周年纪念买台洗碗机当礼物,西门子636和美的RX600对比下", "should_trigger": false},
+  {"query": "看上海一套二手房,1992年建的老破小,150万你觉得值得入吗", "should_trigger": true},
+  {"query": "想入手一张电竞椅打游戏用,赫曼米勒MIRRA2和Steelcase Leap对比下", "should_trigger": false},
+  {"query": "周末从浦东搬到徐汇,用同城货拉拉还是叮咚搬家更靠谱", "should_trigger": false},
+  {"query": "公司想买个空气检测仪检测办公室甲醛,3000以内,推荐型号", "should_trigger": false}
+]

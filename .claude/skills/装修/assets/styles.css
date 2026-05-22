@@ -1,0 +1,669 @@
+/* ========================================================================
+   装修产品 · 报告统一样式 v3 (MUJI)
+   设计基调：MUJI 无印良品 — 极致克制 / 单色 / 大留白 / 严格网格 / 去装饰
+   颜色：米白底 + 深灰字 + 一种灰，无强调色
+   字体：无衬线 (Hiragino Kaku / 思源黑体 / 苹方)
+   ======================================================================== */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  --paper:        #f7f5ef;        /* MUJI 米白 */
+  --paper-edge:   #efece1;
+  --paper-soft:   #f3f0e6;
+  --ink:          #2a2a2a;        /* 不用纯黑 */
+  --ink-muted:    #767676;
+  --ink-faint:    #a8a39a;
+  --rule:         #d8d2c4;
+  --rule-soft:    #e6e0cf;
+
+  /* 单一深色,不要彩色强调 */
+  --accent:       #2a2a2a;
+  --accent-soft:  rgba(42, 42, 42, 0.04);
+
+  /* 信号梯度:三档单色,不用红黄绿 */
+  --sig-1:        #2a2a2a;        /* 深 */
+  --sig-2:        #767676;        /* 中 */
+  --sig-3:        #a8a39a;        /* 浅 */
+
+  /* 字体栈:全部无衬线 */
+  --font-body:    "Hiragino Kaku Gothic ProN", "Hiragino Sans GB",
+                  "PingFang SC", "Microsoft YaHei",
+                  -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", "Berkeley Mono", Menlo, monospace;
+  --font-figure:  "Hiragino Kaku Gothic ProN", "PingFang SC",
+                  "JetBrains Mono", system-ui, sans-serif;
+}
+
+/* ---------- Reset ---------- */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+*::selection { background: var(--ink); color: var(--paper); }
+
+html { font-size: 16px; }    /* MUJI base：克制但不至于读不清 */
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.8;            /* 加大行距 */
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga";
+  font-weight: 400;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 96px) clamp(24px, 6vw, 96px);
+}
+
+/* ---------- Header (no drama) ---------- */
+
+.report-header {
+  padding-bottom: clamp(48px, 6vw, 80px);
+  margin-bottom: clamp(48px, 6vw, 80px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.report-issue {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule-soft);
+  font-weight: 400;
+}
+
+.report-issue strong { color: var(--ink); font-weight: 500; }
+
+.report-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.report-title {
+  font-family: var(--font-body);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;          /* MUJI 不用粗体 */
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+
+.report-title em {
+  font-style: normal;        /* 取消斜体 */
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.report-deck {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  max-width: 56ch;
+  margin-top: 20px;
+}
+
+.report-byline {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: clamp(24px, 3vw, 36px);
+  font-weight: 400;
+}
+
+.report-byline strong { color: var(--ink-muted); font-weight: 500; }
+
+/* ---------- Section ---------- */
+
+.section {
+  margin-bottom: clamp(64px, 8vw, 112px);
+}
+
+/* MUJI 不用罗马数字 / drop cap,改成简洁编号 */
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.section-num::after { content: ""; }   /* 去掉装饰 / */
+
+.section-title {
+  font-family: var(--font-body);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.section-deck {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  max-width: 64ch;
+  margin-bottom: clamp(28px, 3vw, 40px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 32px 0 14px;
+  padding-left: 0;
+  border-left: none;
+  font-weight: 400;
+}
+
+/* ---------- Lede 段(无 drop cap)---------- */
+
+.lede {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  max-width: 64ch;
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.lede::first-letter {
+  font-size: 1em;            /* 取消放大 */
+  font-weight: 400;
+  font-family: var(--font-body);
+  float: none;
+  line-height: inherit;
+  margin: 0;
+  color: inherit;
+}
+
+/* ---------- Figures 数据栏(细线分隔,不加粗)---------- */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: clamp(24px, 3vw, 40px) 0;
+}
+
+.figure {
+  padding: 28px clamp(20px, 2.5vw, 32px);
+  border-right: 1px solid var(--rule-soft);
+  position: relative;
+}
+.figure:last-child { border-right: none; }
+
+.figure-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.figure-value {
+  font-family: var(--font-figure);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.figure-value em {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.figure-unit {
+  font-family: var(--font-figure);
+  font-size: 0.4em;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--ink-muted);
+  margin-left: 6px;
+  letter-spacing: 0.02em;
+}
+
+.figure-extra {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 14px;
+  line-height: 1.65;
+}
+
+/* ---------- Field list ---------- */
+
+.field-list {
+  border-top: 1px solid var(--rule);
+  margin: 0 0 clamp(28px, 3vw, 44px);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: clamp(20px, 3vw, 36px);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  align-items: baseline;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.field-value {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.field-value strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- Table ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: clamp(20px, 2.5vw, 32px) 0;
+  font-size: 14px;
+  font-feature-settings: "tnum";
+}
+
+thead { border-bottom: 1px solid var(--ink); }
+
+th {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: left;
+  font-weight: 400;
+  color: var(--ink-muted);
+  padding: 14px 14px 14px 0;
+  vertical-align: bottom;
+}
+
+td {
+  padding: 14px 14px 14px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink);
+  vertical-align: top;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+td:first-child, th:first-child { padding-left: 0; }
+td:last-child, th:last-child { padding-right: 0; }
+
+tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
+
+tr.total td {
+  font-weight: 500;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--ink);
+  padding-top: 18px;
+  padding-bottom: 18px;
+  background: transparent;     /* MUJI 不用强调底色 */
+}
+
+.t-right { text-align: right; }
+.t-center { text-align: center; }
+.t-num    { font-family: var(--font-figure); font-feature-settings: "tnum"; font-size: 14.5px; }
+
+/* ---------- Tag (单色线框,不彩色)---------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  vertical-align: 0.05em;
+  font-weight: 400;
+  background: transparent;
+}
+
+.tag-1 { color: var(--sig-1); }
+.tag-2 { color: var(--sig-2); }
+.tag-3 { color: var(--sig-3); }
+
+.tag::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  display: inline-block;
+  border-radius: 50%;          /* 圆点更克制 */
+}
+
+/* ---------- Note (无衬线 / 无斜体)---------- */
+
+.note {
+  border-left: 1px solid var(--ink);
+  padding: 16px 0 16px 24px;
+  margin: clamp(20px, 3vw, 32px) 0;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  max-width: 64ch;
+  font-weight: 400;
+}
+
+.note strong {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.note-warn { border-left-color: var(--ink); }
+.note-warn strong { color: var(--ink); }
+
+/* ---------- Lists ---------- */
+
+ul, ol {
+  padding-left: 0;
+  margin: clamp(8px, 1.2vw, 14px) 0;
+  list-style: none;
+}
+
+ul > li, ol > li {
+  position: relative;
+  padding-left: 24px;
+  margin: 8px 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  max-width: 68ch;
+  font-weight: 400;
+}
+
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.7em;
+  width: 8px;
+  height: 1px;
+  background: var(--ink);
+}
+
+ol { counter-reset: ol-counter; }
+ol > li {
+  counter-increment: ol-counter;
+}
+ol > li::before {
+  content: counter(ol-counter, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+}
+
+/* ---------- Room grid ---------- */
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  counter-reset: room-counter;
+}
+
+.room-item {
+  padding: 26px clamp(18px, 2vw, 28px) 24px 44px;
+  border-right: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  position: relative;
+}
+
+.room-item:nth-child(3n) { border-right: none; }
+.room-item::before {
+  counter-increment: room-counter;
+  content: counter(room-counter, decimal-leading-zero);
+  position: absolute;
+  top: 28px;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.room-name {
+  font-family: var(--font-body);
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.room-meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+.room-fn {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.room-fn strong { color: var(--ink); font-weight: 500; }
+
+/* ---------- Budget chart (单色梯度,不彩色)---------- */
+
+.budget-chart {
+  margin: clamp(24px, 3vw, 36px) 0 16px;
+}
+
+.budget-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-soft);
+  font-weight: 400;
+}
+
+.budget-bar {
+  display: flex;
+  height: 32px;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.budget-bar > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--paper);
+  color: var(--paper);
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+.budget-bar > div:last-child { border-right: none; }
+
+/* MUJI 单色梯度 */
+.b-ink-100 { background: #2a2a2a; }
+.b-ink-80  { background: #4f4f4f; }
+.b-ink-60  { background: #767676; }
+.b-ink-40  { background: #a8a39a; color: var(--ink); }
+.b-accent  { background: #2a2a2a; }      /* 跟 ink-100 一样,不彩色 */
+.b-accent-2 { background: #4f4f4f; }
+.b-accent-3 { background: #989389; color: var(--paper); }
+.b-accent-4 { background: #c1bbac; color: var(--ink); }
+
+.budget-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 28px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.budget-legend-item {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-feature-settings: "tnum";
+}
+
+.budget-legend-swatch { width: 10px; height: 10px; border: 1px solid var(--rule); }
+.budget-legend-name { color: var(--ink); font-weight: 400; }
+.budget-legend-value { font-family: var(--font-figure); font-size: 13.5px; color: var(--ink); font-weight: 500; }
+
+/* ---------- Two-col ---------- */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3vw, 48px);
+  margin: clamp(16px, 2vw, 24px) 0;
+}
+
+@media (min-width: 720px) {
+  .two-col { grid-template-columns: 1fr 1fr; }
+  .two-col-3-2 { grid-template-columns: 3fr 2fr; }
+}
+
+/* ---------- Code ---------- */
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--paper-edge);
+  padding: 1px 6px;
+  border: 1px solid var(--rule-soft);
+  color: var(--ink);
+  border-radius: 0;
+}
+
+/* ---------- Footer ---------- */
+
+.report-footer {
+  margin-top: clamp(80px, 10vw, 144px);
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.report-footer strong { color: var(--ink-muted); font-weight: 500; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  html { font-size: 14px; }
+  .field { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+  .field-label { font-size: 9.5px; }
+  .figures { grid-template-columns: 1fr 1fr; }
+  .figure { border-bottom: 1px solid var(--rule-soft); }
+  .figure:nth-child(2n) { border-right: none; }
+  .room-grid { grid-template-columns: 1fr; }
+  .room-item { border-right: none !important; }
+  table { font-size: 12px; }
+  .budget-bar { height: 28px; font-size: 9px; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  body { background: white; color: black; font-size: 10pt; }
+  .container { padding: 0; max-width: none; }
+  .section { page-break-inside: avoid; }
+  .room-grid { page-break-inside: avoid; }
+  .report-footer { page-break-before: avoid; }
+  .tag { border-color: black; color: black !important; background: white !important; }
+  .b-accent, .b-accent-2, .b-accent-3, .b-accent-4 { background: #888 !important; }
+}
